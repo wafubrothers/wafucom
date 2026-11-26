@@ -484,23 +484,23 @@ function initContactForm() {
       isValid = false;
     }
 
-    if (!formData.email.trim() || !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(formData.email)) {
+    if (formData.email.trim() && !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(formData.email.trim())) {
       setError('email', 'Please enter a valid email address.');
       isValid = false;
     }
 
-    if (!formData.product.trim() || formData.product.length > 100) {
-      setError('product', 'Please enter the product name (maximum 100 characters).');
+    if (formData.product.length > 100) {
+      setError('product', 'Product name must not exceed 100 characters.');
       isValid = false;
     }
 
-    if (!formData.application.trim() || formData.application.length < 10 || formData.application.length > 300) {
-      setError('application', 'Please describe the application scenario (10-300 characters).');
+    if (formData.application.length > 300) {
+      setError('application', 'Application scenario must not exceed 300 characters.');
       isValid = false;
     }
 
-    if (!formData.message.trim() || formData.message.length > 500) {
-      setError('message', 'Message cannot be empty and must not exceed 500 characters.');
+    if (formData.message.length > 500) {
+      setError('message', 'Message must not exceed 500 characters.');
       isValid = false;
     }
 

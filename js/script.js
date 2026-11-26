@@ -516,11 +516,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
 /**emailjs */
 document.addEventListener('DOMContentLoaded', function () {
-  emailjs.init('gG4UKJ8mchOA1dfcq');
-
   const contactForm = document.getElementById('contactForm');
   const submitButton = document.getElementById('submit-button');
   const formStatus = document.getElementById('form-status');
+  if (!contactForm || !submitButton) return;
+  if (typeof emailjs !== 'undefined') emailjs.init('gG4UKJ8mchOA1dfcq');
 
   // 显示统一状态提示
   function showStatus(message, type = 'info') {
@@ -566,9 +566,11 @@ document.addEventListener('DOMContentLoaded', function () {
     clearErrors();
     let isValid = true;
 
-    // Name / Company: allow letters in multiple languages, spaces, 2-50 characters
-    if (!formData.namecompany.trim() || !/^[\p{L}\p{M}\s]{2,50}$/u.test(formData.namecompany)) {
-      setError('namecompany', 'Please enter a valid name or company name (2-50 characters, letters and spaces only, no numbers or symbols).');
+    // Keep existing validation on other forms; contact accepts company names with punctuation.
+    const optionalDetails = contactForm.dataset.optionalDetails === 'true';
+    const namecompany = formData.namecompany.trim();
+    if (optionalDetails ? (namecompany.length < 2 || namecompany.length > 100) : !/^[\p{L}\p{M}\s]{2,50}$/u.test(formData.namecompany)) {
+      setError('namecompany', optionalDetails ? 'Please enter a name or company name between 2 and 100 characters.' : 'Please enter a valid name or company name (2-50 characters, letters and spaces only, no numbers or symbols).');
       isValid = false;
     }
 
@@ -578,27 +580,24 @@ document.addEventListener('DOMContentLoaded', function () {
       isValid = false;
     }
 
-    // Email
-    if (!formData.email.trim() || !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(formData.email)) {
+    // The contact page matches the homepage: only name/company and phone are required.
+    if ((!optionalDetails || formData.email.trim()) && !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(formData.email.trim())) {
       setError('email', 'Please enter a valid email address.');
       isValid = false;
     }
 
-    // Product name: required, max 100 characters
-    if (!formData.product.trim() || formData.product.length > 100) {
-      setError('product', 'Please enter the product name (maximum 100 characters).');
+    if ((!optionalDetails && !formData.product.trim()) || formData.product.length > 100) {
+      setError('product', 'Please enter a product name of at most 100 characters.');
       isValid = false;
     }
 
-    // Application scenario: required, 10-300 characters
-    if (!formData.application.trim() || formData.application.length < 10 || formData.application.length > 300) {
-      setError('application', 'Please describe the application scenario (10-300 characters).');
+    if ((!optionalDetails && formData.application.trim().length < 10) || formData.application.length > 300) {
+      setError('application', optionalDetails ? 'Application scenario must not exceed 300 characters.' : 'Please describe the application scenario (10-300 characters).');
       isValid = false;
     }
 
-    // Message: required, max 500 characters
-    if (!formData.message.trim() || formData.message.length > 500) {
-      setError('message', 'Message cannot be empty and must not exceed 500 characters.');
+    if ((!optionalDetails && !formData.message.trim()) || formData.message.length > 500) {
+      setError('message', optionalDetails ? 'Message must not exceed 500 characters.' : 'Message cannot be empty and must not exceed 500 characters.');
       isValid = false;
     }
 
@@ -613,10 +612,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const formData = {
       namecompany: document.getElementById('contact-namecompany').value,
       name: document.getElementById('contact-namecompany').value,
+      company: document.getElementById('contact-namecompany').value,
       phone: document.getElementById('contact-phone').value,
       email: document.getElementById('contact-email').value,
       product: document.getElementById('contact-product').value,
       application: document.getElementById('contact-application').value,
+      need: document.getElementById('contact-application').value,
       message: document.getElementById('contact-message').value
     };
 
@@ -631,8 +632,10 @@ document.addEventListener('DOMContentLoaded', function () {
     submitButton.innerHTML = `${inlineSvg('spinner', 'mr-2 spin')} Sending...`;
     showStatus('Sending, please wait...', 'info');
 
-    emailjs.send('service_11vaisg', 'template_fa2fqcs', formData)
-      .then(response => {
+    const delivery = typeof emailjs === 'undefined'
+      ? Promise.reject(new Error('Email service is unavailable'))
+      : Promise.resolve().then(() => emailjs.send('service_11vaisg', 'template_fa2fqcs', formData));
+    delivery.then(response => {
         showStatus('Thank you for your inquiry. We will get back to you shortly!', 'success');
         contactForm.reset();
         clearErrors();

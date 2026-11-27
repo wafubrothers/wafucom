@@ -1,3 +1,15 @@
+/* Keep desktop header dropdowns available when navigating by keyboard. */
+header .group:focus-within > .invisible.group-hover\:visible {
+    visibility: visible;
+    opacity: 1;
+    transform: scale(1);
+}
+header a:focus-visible,
+header button:focus-visible {
+    outline: 2px solid #165dff;
+    outline-offset: 3px;
+}
+
 /* Highlight product keywords without changing the original wording or links. */
 .core-keyword {
     color: #165dff !important;

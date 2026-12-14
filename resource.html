@@ -31,6 +31,10 @@
     <link href="/css/footer-theme.css" rel="stylesheet">
     <style>
         .resource-layout { max-width: 1440px; }
+        @media (max-width: 767px) {
+            .site-footer .solutions-column h3 { white-space: normal; }
+            .site-footer li.flex > span { min-width: 0; overflow-wrap: anywhere; }
+        }
         @media (min-width: 768px) and (max-width: 1023px) {
             #navbar > .container > div > nav { display: none; }
             #navbar #mobile-menu-btn { display: block; }

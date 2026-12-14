@@ -174,7 +174,7 @@ footer.site-footer {
     white-space: nowrap;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1440px) {
     .site-footer > .container > .grid {
         grid-template-columns: minmax(0, 2.8fr) max-content max-content minmax(0, 2fr) minmax(230px, 2.4fr);
     }
@@ -202,7 +202,9 @@ footer.site-footer {
     .site-footer > .container > .grid {
         padding: 1.5rem;
     }
+}
 
+@media (max-width: 1023px) {
     .site-footer .solutions-column {
         width: 100%;
         min-width: 0;

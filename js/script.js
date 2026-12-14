@@ -118,6 +118,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const container = document.getElementById('carouselItems');
   const textDisplay = document.getElementById('textDisplay');
+  if (!container || !textDisplay || !document.getElementById('prevBtn') || !document.getElementById('nextBtn')) return;
 
   // 3. 生成 DOM 节点
   function renderItems() {
@@ -1114,7 +1115,8 @@ function changeMainImage(src, event) {
 document.addEventListener('DOMContentLoaded', function () {
   const btn = document.getElementById('copyPhoneBtn');
   const text = document.getElementById('phoneText');
-  const phone = btn.getAttribute('data-phone');
+  if (!btn || !text) return;
+  const phone = btn.getAttribute('data-phone') || text.textContent.trim();
 
   function setText(newText) {
     text.classList.add('opacity-0');

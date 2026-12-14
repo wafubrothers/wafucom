@@ -202,4 +202,33 @@ footer.site-footer {
     .site-footer > .container > .grid {
         padding: 1.5rem;
     }
+
+    .site-footer .solutions-column {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .site-footer .solutions-column h3 {
+        white-space: normal;
+    }
+
+    .site-footer li.flex > span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Use the mobile menu when the shared English header is too wide for a tablet. */
+@media (min-width: 768px) and (max-width: 1179px) {
+    #navbar nav.hidden.md\:flex {
+        display: none !important;
+    }
+
+    #navbar #mobile-menu-btn {
+        display: block !important;
+    }
+
+    #navbar #mobile-menu:not(.hidden) {
+        display: block !important;
+    }
 }

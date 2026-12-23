@@ -1,3 +1,37 @@
-/faq/T-art-33 /faq/T-art-33%20 301
-/faq/T-art-33.html /faq/T-art-33%20 301
 # Cloudflare Pages serves the nearest 404.html for missing routes.
+# Legacy T-art-33 URLs: the old file name had a trailing space
+/faq/T-art-33%20 /faq/T-art-33 301
+/faq/T-art-33%20.html /faq/T-art-33 301
+
+# GSC 404 redirects
+/faq/Allquestions /Allquestions 301
+/faq/Allquestions.html /Allquestions 301
+/faq/application /application 301
+/faq/application.html /application 301
+/faq/Dashcam /solulist/Dashcam 301
+/faq/Dashcam.html /solulist/Dashcam 301
+/faq/obc /solulist/obc 301
+/faq/obc.html /solulist/obc 301
+/faq/index /resource 301
+/faq/index.html /resource 301
+/news/digital /digital 301
+/news/digital.html /digital 301
+/news/resource /resource 301
+/news/resource.html /resource 301
+/products/flow /products/product-three 301
+/products/flow.html /products/product-three 301
+/products/flow-type-tester /products/product-three 301
+/solu/about /about/about 301
+/solu/about.html /about/about 301
+/solu/application /application 301
+/solu/application.html /application 301
+/solu/digital /digital 301
+/solu/digital.html /digital 301
+/solu/resource /resource 301
+/solu/resource.html /resource 301
+/solulist/LED-dot-matrix-module /solulist/electronic/LED-dot-matrix-module 301
+/solulist/LED-dot-matrix-module.html /solulist/electronic/LED-dot-matrix-module 301
+/solulist/electronic/lawn-mower-housing /test-case 301
+/solulist/electronic/lawn-mower-housing.html /test-case 301
+/content /resource 301
+/content.html /resource 301

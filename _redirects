@@ -35,3 +35,23 @@
 /solulist/electronic/lawn-mower-housing.html /test-case 301
 /content /resource 301
 /content.html /resource 301
+
+# GSC 404 redirects (2026-12-30 mixed path segments)
+/products/solu/solulist/electronic/faq/about /about/about 301
+/products/solu/solulist/electronic/faq/about.html /about/about 301
+/products/solu/solulist/electronic/products/product-nine /products/product-nine 301
+/products/solu/solulist/electronic/products/product-nine.html /products/product-nine 301
+/products/faq/solu/products/contact /contact 301
+/products/faq/solu/products/contact.html /contact 301
+/products/products/solulist/kitchen/faq/products/products/leak-tester-allinone /products/leak-tester-allinone 301
+/products/products/solulist/kitchen/faq/products/products/leak-tester-allinone.html /products/leak-tester-allinone 301
+/news/products/solulist/electronic/faq/products/custom-1 /products/custom-1 301
+/news/products/solulist/electronic/faq/products/custom-1.html /products/custom-1 301
+/news/products/solulist/electronic/faq/solu/solu-aerospace /solu/solu-aerospace 301
+/news/products/solulist/electronic/faq/solu/solu-aerospace.html /solu/solu-aerospace 301
+/news/products/solulist/electronic/faq/Allquestions /Allquestions 301
+/news/products/solulist/electronic/faq/Allquestions.html /Allquestions 301
+/faq/solulist/electronic/products/product-eight /products/product-eight 301
+/faq/solulist/electronic/products/product-eight.html /products/product-eight 301
+/products/products/solulist/kitchen/faq/products/solu/solu-hardware /solu/solu-hardware 301
+/products/products/solulist/kitchen/faq/products/solu/solu-hardware.html /solu/solu-hardware 301
